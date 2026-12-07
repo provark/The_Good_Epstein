@@ -1,7 +1,7 @@
 {
   "name": "the-good-epstein",
   "private": true,
-  "description": "The Other Epsteins: a static biographical archive served at thegoodepstein.com",
+  "description": "The Good Epsteins: a static biographical archive served at thegoodepstein.com",
   "scripts": {
     "build": "tailwindcss -i ./src/input.css -o ./assets/styles.css --minify",
     "watch": "tailwindcss -i ./src/input.css -o ./assets/styles.css --watch"

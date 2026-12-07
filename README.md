@@ -1,4 +1,4 @@
-# The Other Epsteins
+# The Good Epsteins
 
 A static biographical archive of notable Epsteins, served at <https://thegoodepstein.com> by GitHub Pages.
 
