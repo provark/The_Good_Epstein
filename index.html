@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Other Epsteins — Biographical Archive</title>
+  <meta name="description" content="Scientists, reformers, artists, scholars and curse-breakers who earned the Epstein name: a sourced biographical archive." />
+  <link rel="canonical" href="https://thegoodepstein.com/" />
+  <meta name="theme-color" content="#FAF9F6" />
+
+  <!-- Social sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The Other Epsteins" />
+  <meta property="og:title" content="The Other Epsteins — Biographical Archive" />
+  <meta property="og:description" content="Scientists, reformers, artists, scholars and curse-breakers who earned the Epstein name." />
+  <meta property="og:url" content="https://thegoodepstein.com/" />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+  <!-- Google Fonts: Playfair Display (Editorial Serif) & Inter (Clean Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Compiled Tailwind CSS (rebuild with `npm run build` after changing classes) -->
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body class="bg-paper text-ink font-sans antialiased selection:bg-navy selection:text-white min-h-screen flex flex-col">
+
+  <a href="#profiles-grid" class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-navy focus:px-4 focus:py-2 focus:text-sm focus:text-white">Skip to the archive</a>
+
+  <!-- Top Archival Rule & Header -->
+  <header class="border-b border-hairline bg-paper">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8 sm:pt-14 sm:pb-10">
+      <div class="flex items-center justify-between text-xs uppercase tracking-[0.18em] text-slateMuted mb-6">
+        <span>Biographical Archive</span>
+        <span id="era-range">1829 — Present</span>
+      </div>
+
+      <div class="max-w-3xl">
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-ink leading-[1.08]">
+          The Other Epsteins
+        </h1>
+        <p class="mt-4 text-base sm:text-lg text-slateMuted leading-relaxed font-normal">
+          Scientists, reformers, artists, scholars, and curse-breakers who actually earned the name.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+
+    <!-- Filter & Search Controls Bar -->
+    <section aria-label="Archive filters" class="space-y-5 mb-8">
+      <div class="flex flex-col md:flex-row gap-3 md:items-center md:justify-between">
+        <!-- Live Search Input -->
+        <div class="relative flex-1 max-w-xl">
+          <label for="search-input" class="sr-only">Search archive</label>
+          <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slateMuted">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 105.25 5.25a7.5 7.5 0 0011.4 11.4z" />
+            </svg>
+          </span>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Search by name, era, achievement, or keyword…"
+            autocomplete="off"
+            class="w-full rounded-lg border border-hairline bg-white pl-10 pr-4 py-2.5 text-sm text-ink placeholder:text-slateMuted/70 focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15 transition"
+          />
+        </div>
+
+        <!-- Sort Dropdown -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <label for="sort-select" class="text-xs font-medium uppercase tracking-wider text-slateMuted">
+            Sort
+          </label>
+          <select
+            id="sort-select"
+            class="rounded-lg border border-hairline bg-white px-3.5 py-2.5 text-sm text-ink focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15 transition cursor-pointer"
+          >
+            <option value="chronological">Chronological (Oldest first)</option>
+            <option value="alphabetical">Alphabetical (A–Z)</option>
+            <option value="category">Category</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="category-pills" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by category">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <!-- Result Count Indicator -->
+      <div class="flex items-center justify-between pt-2 border-t border-hairline/70 text-xs text-slateMuted">
+        <p id="result-count" aria-live="polite"></p>
+        <button
+          id="inline-reset-btn"
+          type="button"
+          class="hidden text-navy hover:underline font-medium cursor-pointer"
+        >
+          Clear filters
+        </button>
+      </div>
+    </section>
+
+    <!-- Profile Cards Grid -->
+    <section aria-label="Notable Epsteins">
+      <noscript>
+        <p class="rounded-xl border border-hairline bg-white p-6 text-sm text-slateMuted">
+          This archive needs JavaScript to display its entries.
+        </p>
+      </noscript>
+
+      <div
+        id="profiles-grid"
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"
+      >
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div
+        id="empty-state"
+        class="hidden rounded-xl border border-hairline bg-white p-10 sm:p-14 text-center max-w-xl mx-auto my-8"
+      >
+        <p class="font-serif text-2xl text-ink mb-2">No matching entries</p>
+        <p class="text-sm text-slateMuted mb-6">
+          No profiles in the archive match your current search and category filters.
+        </p>
+        <button
+          id="empty-reset-btn"
+          type="button"
+          class="inline-flex items-center justify-center rounded-lg bg-navy px-5 py-2.5 text-sm font-medium text-white hover:bg-navyHover transition focus:outline-none focus:ring-2 focus:ring-navy focus:ring-offset-2 focus:ring-offset-white cursor-pointer"
+        >
+          Reset filters
+        </button>
+      </div>
+    </section>
+
+    <!-- Origin of the Name & About Section -->
+    <section
+      id="about-etymology"
+      aria-labelledby="about-heading"
+      class="mt-16 sm:mt-20 pt-10 border-t border-hairline"
+    >
+      <div class="rounded-xl border border-hairline bg-white p-6 sm:p-9 lg:p-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-4">
+            <span class="text-xs uppercase tracking-[0.18em] text-navy font-medium">
+              Etymology &amp; Note
+            </span>
+            <h2 id="about-heading" class="mt-2 font-serif text-2xl sm:text-3xl font-semibold text-ink">
+              Origin of the Name &amp; About
+            </h2>
+          </div>
+
+          <div class="lg:col-span-8 space-y-4 text-sm sm:text-base text-slateMuted leading-relaxed">
+            <p>
+              <strong class="font-medium text-ink">Epstein</strong> is one of the oldest Ashkenazi Jewish surnames,
+              carried by rabbinical families in Central and Eastern Europe for centuries before most Jews adopted
+              hereditary surnames in the late 18th and 19th centuries. It is a toponymic name, taken from
+              <span class="text-ink">Eppstein</span>, a small town in the Taunus hills of Hesse, Germany, that grew up
+              beneath a medieval castle. The second element is the German <em class="italic text-ink">Stein</em>
+              (“stone” or “rock”), common in the names of hilltop castles; the origin of the first element is uncertain.
+            </p>
+            <p>
+              Every entry in this archive links to its sources. Spot an error or know an Epstein who belongs here?
+              Corrections and suggestions are welcome.
+            </p>
+            <p class="pt-2 border-t border-hairline/70 text-ink/90 italic font-serif text-base sm:text-lg">
+              A surname with half a millennium of history deserves better than to be defined by its worst footnote.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Archival Footer -->
+  <footer class="border-t border-hairline bg-paper mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slateMuted">
+      <p>The Other Epsteins — Curated Biographical Archive</p>
+      <p>Use <kbd class="px-1.5 py-0.5 rounded border border-hairline bg-white text-ink font-mono text-[11px]">←</kbd> <kbd class="px-1.5 py-0.5 rounded border border-hairline bg-white text-ink font-mono text-[11px]">→</kbd> and <kbd class="px-1.5 py-0.5 rounded border border-hairline bg-white text-ink font-mono text-[11px]">Esc</kbd> to navigate biographies.</p>
+    </div>
+  </footer>
+
+  <!-- Accessible Biography Modal -->
+  <div
+    id="bio-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-name"
+  >
+    <!-- Backdrop -->
+    <div
+      id="modal-backdrop"
+      class="fixed inset-0 bg-ink/55 backdrop-blur-[2px] transition-opacity"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Modal Panel -->
+    <div
+      id="modal-panel"
+      class="relative z-10 w-full max-w-2xl rounded-xl border border-hairline bg-white shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+    >
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between px-6 sm:px-8 pt-6 pb-4 border-b border-hairline">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span
+            id="modal-category"
+            class="inline-flex items-center rounded-full bg-paper border border-hairline px-3 py-1 text-xs font-medium text-navy"
+          ></span>
+          <span id="modal-era" class="text-xs font-medium tracking-wide text-slateMuted"></span>
+        </div>
+
+        <div class="flex items-center gap-1">
+          <button
+            id="modal-copy-btn"
+            type="button"
+            class="rounded-lg px-2.5 py-2 text-xs font-medium text-slateMuted hover:text-ink hover:bg-paper transition focus:outline-none focus:ring-2 focus:ring-navy cursor-pointer"
+          >
+            Copy link
+          </button>
+          <button
+            id="modal-close-btn"
+            type="button"
+            aria-label="Close biography"
+            class="rounded-lg p-2 text-slateMuted hover:text-ink hover:bg-paper transition focus:outline-none focus:ring-2 focus:ring-navy cursor-pointer"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="px-6 sm:px-8 py-6 sm:py-8 overflow-y-auto space-y-5">
+        <h2 id="modal-name" class="font-serif text-3xl sm:text-4xl font-semibold text-ink leading-tight"></h2>
+
+        <p id="modal-hook" class="font-serif italic text-lg sm:text-xl text-navy/90 leading-snug border-l-2 border-navy pl-4">
+        </p>
+
+        <p id="modal-bio" class="text-sm sm:text-base text-slateMuted leading-relaxed pt-1">
+        </p>
+
+        <div id="modal-sources-wrap" class="pt-4 border-t border-hairline/70">
+          <h3 class="text-xs uppercase tracking-[0.18em] text-slateMuted font-medium mb-2">Sources &amp; further reading</h3>
+          <ul id="modal-sources" class="space-y-1 text-sm"></ul>
+        </div>
+      </div>
+
+      <!-- Modal Footer: Prev / Next Navigation -->
+      <div class="flex items-center justify-between px-6 sm:px-8 py-4 border-t border-hairline bg-paper/70">
+        <button
+          id="modal-prev-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-white px-3.5 py-2 text-xs sm:text-sm font-medium text-ink hover:border-navy hover:text-navy transition disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Previous</span>
+        </button>
+
+        <span id="modal-position" class="text-xs text-slateMuted font-medium tabular-nums"></span>
+
+        <button
+          id="modal-next-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-white px-3.5 py-2 text-xs sm:text-sm font-medium text-ink hover:border-navy hover:text-navy transition disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+        >
+          <span>Next</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Script -->
+  <script>
+    // Embedded dataset of notable Epsteins. Every entry lists its sources.
+    const EPSTEINS_DATA = [
+      {
+        "id": "yechiel-michel-epstein",
+        "name": "Yechiel Michel Epstein",
+        "era": "1829–1908",
+        "birthYear": 1829,
+        "category": "Scholarship & Religion",
+        "one_line_hook": "The rabbi whose Arukh HaShulchan is still a standard guide to Jewish law.",
+        "biography": "Born in Babruysk, in present-day Belarus, Yechiel Michel Epstein served as rabbi of Novozybkov and later of Navahrudak. His life's work, the Arukh HaShulchan, restates Jewish law across all four sections of the Shulchan Arukh, tracing each ruling from the Talmud through later authorities to a practical conclusion. Valued for its clarity, it is still consulted by rabbis and students today.",
+        "sources": [
+          { "label": "Wikipedia: Yechiel Michel Epstein", "url": "https://en.wikipedia.org/wiki/Yechiel_Michel_Epstein" }
+        ]
+      },
+      {
+        "id": "alois-epstein",
+        "name": "Alois Epstein",
+        "era": "1849–1918",
+        "birthYear": 1849,
+        "category": "Science & Medicine",
+        "one_line_hook": "The Prague pediatrician whose name every newborn doctor still uses.",
+        "biography": "Born in Kamenice nad Lipou in Bohemia, Alois Epstein took his medical degree in Prague in 1873 and became a professor of pediatrics there in 1884. Counted among the founders of modern pediatrics, he focused on infant care and nutrition and trained a generation of physicians, including Adalbert Czerny. His name survives in 'Epstein pearls,' the small, harmless white cysts often seen on the roof of a newborn's mouth.",
+        "sources": [
+          { "label": "Wikipedia: Alois Epstein", "url": "https://en.wikipedia.org/wiki/Alois_Epstein" },
+          { "label": "Deutsche Biographie: Epstein, Alois", "url": "https://www.deutsche-biographie.de/117511145.html" }
+        ]
+      },
+      {
+        "id": "jacob-epstein-philanthropist",
+        "name": "Jacob Epstein",
+        "era": "1864–1945",
+        "birthYear": 1864,
+        "category": "Social Reform & Philanthropy",
+        "one_line_hook": "Lithuanian-born Baltimore merchant whose bequest of Old Masters enriched the Baltimore Museum of Art.",
+        "biography": "Arriving in Baltimore from Lithuania as a teenager, Jacob Epstein built the Baltimore Bargain House into a major wholesale business before selling it in 1929. He supported hospitals and Jewish charities, sat on the Baltimore Museum of Art's first board of trustees, and gave the museum a bronze cast of Rodin's The Thinker for its entrance. On his death he left the museum his collection of paintings and sculpture, including Van Dyck's Rinaldo and Armida and portraits by Frans Hals.",
+        "sources": [
+          { "label": "Wikipedia: Jacob Epstein (art collector)", "url": "https://en.wikipedia.org/wiki/Jacob_Epstein_(art_collector)" },
+          { "label": "Baltimore Museum of Art: Rinaldo and Armida", "url": "https://collection.artbma.org/objects/37660/rinaldo-and-armida" }
+        ]
+      },
+      {
+        "id": "paul-epstein",
+        "name": "Paul Epstein",
+        "era": "1871–1939",
+        "birthYear": 1871,
+        "category": "Science & Medicine",
+        "one_line_hook": "The mathematician behind the Epstein zeta function, still used in number theory and physics.",
+        "biography": "Born in Frankfurt, Paul Epstein taught mathematics in Strasbourg and later at the University of Frankfurt. In 1903 he introduced the Epstein zeta function, a generalization of the Riemann zeta function to quadratic forms that remains a tool in number theory and in physics, where it is used to sum over crystal lattices. Forced out of the university under Nazi racial laws, he took his own life in 1939 after being summoned by the Gestapo.",
+        "sources": [
+          { "label": "Wikipedia: Paul Epstein", "url": "https://en.wikipedia.org/wiki/Paul_Epstein" },
+          { "label": "Wikipedia: Epstein zeta function", "url": "https://en.wikipedia.org/wiki/Epstein_zeta_function" }
+        ]
+      },
+      {
+        "id": "sir-jacob-epstein",
+        "name": "Sir Jacob Epstein",
+        "era": "1880–1959",
+        "birthYear": 1880,
+        "category": "Arts, Literature & Culture",
+        "one_line_hook": "Pioneering sculptor who dragged British public art into the modern era.",
+        "biography": "Born in New York to Polish-Jewish immigrants and based in London from 1905, Jacob Epstein was a pioneer of modernist sculpture. His nude figures for the British Medical Association building on the Strand and his tomb for Oscar Wilde in Paris caused public uproar, yet his expressive bronze portrait busts won wide admiration. He was knighted in 1954, and his last great public work, the bronze St Michael's Victory over the Devil, stands on the wall of the new Coventry Cathedral.",
+        "sources": [
+          { "label": "Wikipedia: Jacob Epstein", "url": "https://en.wikipedia.org/wiki/Jacob_Epstein" }
+        ]
+      },
+      {
+        "id": "charlotte-epstein",
+        "name": "Charlotte Epstein",
+        "era": "1884–1938",
+        "birthYear": 1884,
+        "category": "Sports",
+        "one_line_hook": "The 'Mother of Women's Swimming in America,' who got American women into the Olympic pool.",
+        "biography": "Charlotte 'Eppy' Epstein, a New York court stenographer, founded the Women's Swimming Association in 1917 and pushed the Amateur Athletic Union to let women register and compete as swimmers. When American women swam at the Olympics for the first time, at the 1920 Antwerp Games, she managed the team, and she managed it again in 1924. Her swimmers set dozens of world records. In 1936 she refused to take part in the Berlin Olympics in protest of Nazi Germany's persecution of Jews.",
+        "sources": [
+          { "label": "Wikipedia: Charlotte Epstein", "url": "https://en.wikipedia.org/wiki/Charlotte_Epstein" },
+          { "label": "Jewish Women's Archive: Charlotte Epstein", "url": "https://jwa.org/people/epstein-charlotte" },
+          { "label": "USA Swimming: Trailblazer Charlotte 'Eppy' Epstein", "url": "https://www.usaswimming.org/news/2021/03/11/womens-history-month-trailblazers-charlotte-eppy-epstein" }
+        ]
+      },
+      {
+        "id": "abraham-epstein",
+        "name": "Abraham Epstein",
+        "era": "1892–1942",
+        "birthYear": 1892,
+        "category": "Social Reform & Philanthropy",
+        "one_line_hook": "The relentless activist who helped lay the groundwork for U.S. Social Security.",
+        "biography": "Born in the Russian Empire and emigrating to the United States as a young man, Abraham Epstein devoted his career to fighting poverty among the elderly and unemployed. In 1927 he founded the American Association for Old Age Security—renamed the American Association for Social Security in 1933—and campaigned for state old-age pension laws. He helped popularize the very phrase 'social security,' and his research, writing and testimony built support for the Social Security Act of 1935, even as he criticized the final law for relying on workers' own payroll contributions.",
+        "sources": [
+          { "label": "Wikipedia: Abe Epstein", "url": "https://en.wikipedia.org/wiki/Abe_Epstein" },
+          { "label": "VCU Social Welfare History Project: Abraham Epstein", "url": "https://socialwelfare.library.vcu.edu/people/epstein-abraham/" }
+        ]
+      },
+      {
+        "id": "jean-epstein",
+        "name": "Jean Epstein",
+        "era": "1897–1953",
+        "birthYear": 1897,
+        "category": "Arts, Literature & Culture",
+        "one_line_hook": "Avant-garde filmmaker and theorist of cinema's 'photogénie.'",
+        "biography": "Born in Warsaw, Jean Epstein became a leading figure of French Impressionist cinema in the 1920s. Films such as Cœur fidèle (1923) and La Chute de la maison Usher (1928), with a young Luis Buñuel as assistant director, experimented with slow motion, superimposition and rhythmic editing, while his essays on 'photogénie' shaped early film theory. He later made poetic films among the island communities of Brittany, beginning with Finis Terrae (1929). His sister Marie preserved his legacy.",
+        "sources": [
+          { "label": "Wikipedia: Jean Epstein", "url": "https://en.wikipedia.org/wiki/Jean_Epstein" }
+        ]
+      },
+      {
+        "id": "marie-epstein",
+        "name": "Marie Epstein",
+        "era": "1899–1995",
+        "birthYear": 1899,
+        "category": "Arts, Literature & Culture",
+        "one_line_hook": "Screenwriter, director, and film archivist who rescued classic cinema.",
+        "biography": "Born in Warsaw, Marie Epstein wrote screenplays for, and acted in, the films of her brother Jean Epstein before co-directing a string of films with Jean Benoît-Lévy—most notably La Maternelle (1933), a celebrated portrait of a working-class nursery school. In the second half of her career she worked at the Cinémathèque française, spending decades preserving and restoring early films, including her brother's.",
+        "sources": [
+          { "label": "Wikipedia: Marie Epstein", "url": "https://en.wikipedia.org/wiki/Marie_Epstein" }
+        ]
+      },
+      {
+        "id": "julius-and-philip-epstein",
+        "name": "Julius & Philip Epstein",
+        "era": "1909–2000 / 1909–1952",
+        "birthYear": 1909,
+        "category": "Arts, Literature & Culture",
+        "one_line_hook": "The twin screenwriters behind Casablanca—and a famous wisecrack at the Red Scare.",
+        "biography": "Identical twins Julius and Philip Epstein shared the Academy Award for Best Screenplay for Casablanca (1942) with Howard Koch, and wrote comedies such as The Man Who Came to Dinner and Arsenic and Old Lace. According to family accounts, when a House Un-American Activities Committee questionnaire asked whether they had ever belonged to a subversive organization, they answered: 'Yes. Warner Brothers.' Philip died in 1952; Julius kept writing for decades, earning later Oscar nominations for Pete 'n' Tillie and Reuben, Reuben. Philip's son is the novelist Leslie Epstein.",
+        "sources": [
+          { "label": "Wikipedia: Julius J. Epstein", "url": "https://en.wikipedia.org/wiki/Julius_J._Epstein" },
+          { "label": "Wikipedia: Philip G. Epstein", "url": "https://en.wikipedia.org/wiki/Philip_G._Epstein" },
+          { "label": "Tablet: Leslie Epstein on his father, his uncle, and Jack Warner", "url": "https://www.tabletmag.com/jewish-arts-and-culture/224701/epstein-twins-jack-warner" }
+        ]
+      },
+      {
+        "id": "dena-epstein",
+        "name": "Dena Epstein",
+        "era": "1916–2013",
+        "birthYear": 1916,
+        "category": "Scholarship & Religion",
+        "one_line_hook": "The music librarian who documented the roots of African American folk music.",
+        "biography": "A longtime music librarian at the University of Chicago, Dena Epstein spent more than two decades combing diaries, letters, travel accounts and slave narratives for evidence of the music made by enslaved Africans and their descendants. The result, Sinful Tunes and Spirituals: Black Folk Music to the Civil War (1977), is still regarded as a foundational work, and her documentary history of the folk banjo transformed how the instrument's African American roots are understood.",
+        "sources": [
+          { "label": "Wikipedia: Dena Epstein", "url": "https://en.wikipedia.org/wiki/Dena_Epstein" },
+          { "label": "University of Illinois Press: Sinful Tunes and Spirituals", "url": "https://www.press.uillinois.edu/books/?id=p071508" }
+        ]
+      },
+      {
+        "id": "june-epstein",
+        "name": "June Epstein",
+        "era": "1918–2004",
+        "birthYear": 1918,
+        "category": "Social Reform & Philanthropy",
+        "one_line_hook": "Australian musician, broadcaster, and author who championed people with disabilities.",
+        "biography": "Born in Perth, June Epstein spent decades at the ABC as a pianist, scriptwriter, composer and presenter of children's educational programs. She published more than fifty works—children's books, short stories, plays, biographies, musical scores and an autobiography—and was an active advocate for people with disabilities. In 1986 she received the Medal of the Order of Australia (OAM) for service to the arts and to the welfare of people with disabilities.",
+        "sources": [
+          { "label": "Wikipedia: June Epstein", "url": "https://en.wikipedia.org/wiki/June_Epstein" },
+          { "label": "Australian Women's Register: June Sadie Epstein", "url": "https://womenaustralia.info/entries/epstein-june-sadie" }
+        ]
+      },
+      {
+        "id": "anthony-epstein",
+        "name": "Sir Anthony Epstein",
+        "era": "1921–2024",
+        "birthYear": 1921,
+        "category": "Science & Medicine",
+        "one_line_hook": "Co-discovered Epstein–Barr virus, the first virus found to cause cancer in humans.",
+        "biography": "A British pathologist, Sir Anthony Epstein co-discovered the Epstein–Barr virus in 1964 with his colleagues Bert Achong and Yvonne Barr. Using electron microscopy, they found virus particles in cells grown from Burkitt's lymphoma tumours—the first virus linked to a human cancer, opening an entire field of research. The virus is now known to infect most adults worldwide and to cause glandular fever (mononucleosis). He was knighted in 1991 and died in 2024 at the age of 102.",
+        "sources": [
+          { "label": "Wikipedia: Anthony Epstein", "url": "https://en.wikipedia.org/wiki/Anthony_Epstein" },
+          { "label": "Wikipedia: Epstein–Barr virus", "url": "https://en.wikipedia.org/wiki/Epstein%E2%80%93Barr_virus" }
+        ]
+      },
+      {
+        "id": "jason-epstein",
+        "name": "Jason Epstein",
+        "era": "1928–2022",
+        "birthYear": 1928,
+        "category": "Arts, Literature & Culture",
+        "one_line_hook": "The editor credited with starting the quality-paperback revolution.",
+        "biography": "In 1953, as a young editor at Doubleday, Jason Epstein founded Anchor Books, proving that serious literary and scholarly works could sell as affordable, well-designed paperbacks. He went on to a long career at Random House, where he was editorial director from 1976 to 1995, and co-founded The New York Review of Books and the Library of America. He was married for many years to fellow Review co-founder Barbara Epstein.",
+        "sources": [
+          { "label": "Wikipedia: Jason Epstein", "url": "https://en.wikipedia.org/wiki/Jason_Epstein" }
+        ]
+      },
+      {
+        "id": "barbara-epstein",
+        "name": "Barbara Epstein",
+        "era": "1928–2006",
+        "birthYear": 1928,
+        "category": "Arts, Literature & Culture",
+        "one_line_hook": "Co-founder and longtime editor of The New York Review of Books.",
+        "biography": "One of the most influential literary editors of the 20th century, Barbara Epstein worked at Doubleday on the first American edition of Anne Frank's The Diary of a Young Girl. In 1963 she co-founded The New York Review of Books, and she co-edited it with Robert Silvers for more than 40 years, until her death in 2006, shaping American intellectual and political debate from its editorial desk.",
+        "sources": [
+          { "label": "Wikipedia: Barbara Epstein", "url": "https://en.wikipedia.org/wiki/Barbara_Epstein" }
+        ]
+      },
+      {
+        "id": "charles-j-epstein",
+        "name": "Charles J. Epstein",
+        "era": "1933–2011",
+        "birthYear": 1933,
+        "category": "Science & Medicine",
+        "one_line_hook": "Pioneered Down syndrome genetics and kept leading the field after surviving a Unabomber mail bomb.",
+        "biography": "A renowned medical geneticist at UCSF, Charles J. Epstein transformed the scientific understanding of Down syndrome and pioneered the use of mouse models to study it. In June 1993 he was badly injured at home by a mail bomb sent by the Unabomber, losing several fingers and part of his hearing. He returned to his lab, and in 1996 served as president of the American Society of Human Genetics, after editing its American Journal of Human Genetics from 1986 to 1993.",
+        "sources": [
+          { "label": "Wikipedia: Charles Epstein (geneticist)", "url": "https://en.wikipedia.org/wiki/Charles_Epstein_(geneticist)" }
+        ]
+      },
+      {
+        "id": "brian-epstein",
+        "name": "Brian Epstein",
+        "era": "1934–1967",
+        "birthYear": 1934,
+        "category": "Arts, Literature & Culture",
+        "one_line_hook": "The Liverpool record-store manager who discovered and launched The Beatles.",
+        "biography": "After seeing an unsigned local band play at the Cavern Club in 1961, Brian Epstein became The Beatles' manager and transformed them from a scrappy club act into a global phenomenon. He polished their image, secured their recording contract with EMI, and orchestrated their 1964 arrival in America. He died in 1967 at just 32. Paul McCartney later said that if anyone was the 'Fifth Beatle,' it was Brian.",
+        "sources": [
+          { "label": "Wikipedia: Brian Epstein", "url": "https://en.wikipedia.org/wiki/Brian_Epstein" }
+        ]
+      },
+      {
+        "id": "rob-epstein",
+        "name": "Rob Epstein",
+        "era": "b. 1955",
+        "birthYear": 1955,
+        "category": "Arts, Literature & Culture",
+        "one_line_hook": "Two-time Oscar-winning documentary filmmaker.",
+        "biography": "Rob Epstein won the Academy Award for Best Documentary Feature for The Times of Harvey Milk (1984), about San Francisco's first openly gay elected official, and again for Common Threads: Stories from the Quilt (1989), made with Jeffrey Friedman, about the AIDS Memorial Quilt. With Friedman he founded the production company Telling Pictures in 1987, and their later films include The Celluloid Closet (1995) and Howl (2010).",
+        "sources": [
+          { "label": "Wikipedia: Rob Epstein", "url": "https://en.wikipedia.org/wiki/Rob_Epstein" },
+          { "label": "Telling Pictures: Rob Epstein", "url": "https://tellingpictures.com/robepstein" }
+        ]
+      },
+      {
+        "id": "theo-epstein",
+        "name": "Theo Epstein",
+        "era": "b. 1973",
+        "birthYear": 1973,
+        "category": "Sports",
+        "one_line_hook": "The baseball executive who broke both the Red Sox's 86-year and the Cubs' 108-year World Series curses.",
+        "biography": "Named the youngest general manager in MLB history at age 28, Theo Epstein led the Boston Red Sox to World Series titles in 2004 and 2007 before moving to Chicago to guide the Cubs to their first championship in 108 years in 2016. Beyond baseball—where he returned to Fenway Sports Group in 2024 as a senior adviser and part of the ownership group—he co-founded the Foundation To Be Named Later, which supports disadvantaged youth and families in Boston and Chicago.",
+        "sources": [
+          { "label": "Wikipedia: Theo Epstein", "url": "https://en.wikipedia.org/wiki/Theo_Epstein" }
+        ]
+      }
+    ];
+
+    // Fixed category order for filter pills
+    const CATEGORIES = [
+      'All',
+      'Science & Medicine',
+      'Social Reform & Philanthropy',
+      'Arts, Literature & Culture',
+      'Scholarship & Religion',
+      'Sports',
+    ];
+
+    // Application state
+    const state = {
+      searchQuery: '',
+      activeCategory: 'All',
+      sortBy: 'chronological',
+      filteredProfiles: [],
+      modalIndex: -1,
+      lastFocusedElement: null,
+    };
+
+    // DOM references
+    const els = {
+      eraRange: document.getElementById('era-range'),
+      searchInput: document.getElementById('search-input'),
+      sortSelect: document.getElementById('sort-select'),
+      categoryPills: document.getElementById('category-pills'),
+      resultCount: document.getElementById('result-count'),
+      inlineResetBtn: document.getElementById('inline-reset-btn'),
+      profilesGrid: document.getElementById('profiles-grid'),
+      emptyState: document.getElementById('empty-state'),
+      emptyResetBtn: document.getElementById('empty-reset-btn'),
+      modal: document.getElementById('bio-modal'),
+      modalPanel: document.getElementById('modal-panel'),
+      modalBackdrop: document.getElementById('modal-backdrop'),
+      modalCloseBtn: document.getElementById('modal-close-btn'),
+      modalCopyBtn: document.getElementById('modal-copy-btn'),
+      modalCategory: document.getElementById('modal-category'),
+      modalEra: document.getElementById('modal-era'),
+      modalName: document.getElementById('modal-name'),
+      modalHook: document.getElementById('modal-hook'),
+      modalBio: document.getElementById('modal-bio'),
+      modalSourcesWrap: document.getElementById('modal-sources-wrap'),
+      modalSources: document.getElementById('modal-sources'),
+      modalPrevBtn: document.getElementById('modal-prev-btn'),
+      modalNextBtn: document.getElementById('modal-next-btn'),
+      modalPosition: document.getElementById('modal-position'),
+    };
+
+    /**
+     * Escapes HTML special characters to prevent injection when rendering strings.
+     */
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /**
+     * Returns item count for a given category across the full dataset.
+     */
+    function getCategoryCount(category) {
+      if (category === 'All') return EPSTEINS_DATA.length;
+      return EPSTEINS_DATA.filter((p) => p.category === category).length;
+    }
+
+    /**
+     * Renders the category filter pills with item counts.
+     */
+    function renderCategoryPills() {
+      els.categoryPills.innerHTML = CATEGORIES.map((category) => {
+        const count = getCategoryCount(category);
+        const isActive = state.activeCategory === category;
+
+        const baseClasses =
+          'inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium transition cursor-pointer border focus:outline-none focus:ring-2 focus:ring-navy/25';
+        const activeClasses = isActive
+          ? 'bg-navy text-white border-navy'
+          : 'bg-white text-ink border-hairline hover:border-navy/50 hover:text-navy';
+        const badgeClasses = isActive
+          ? 'text-white/80 text-xs'
+          : 'text-slateMuted text-xs';
+
+        return `
+          <button
+            type="button"
+            data-category="${escapeHTML(category)}"
+            aria-pressed="${isActive}"
+            class="${baseClasses} ${activeClasses}"
+          >
+            <span>${escapeHTML(category)}</span>
+            <span class="${badgeClasses} tabular-nums">${count}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Filters and sorts EPSTEINS_DATA based on current state.
+     */
+    function computeFilteredProfiles() {
+      const q = state.searchQuery.trim().toLowerCase();
+
+      const filtered = EPSTEINS_DATA.filter((profile) => {
+        const matchesCategory =
+          state.activeCategory === 'All' || profile.category === state.activeCategory;
+
+        if (!matchesCategory) return false;
+        if (!q) return true;
+
+        return (
+          profile.name.toLowerCase().includes(q) ||
+          profile.era.toLowerCase().includes(q) ||
+          profile.category.toLowerCase().includes(q) ||
+          profile.one_line_hook.toLowerCase().includes(q) ||
+          profile.biography.toLowerCase().includes(q)
+        );
+      });
+
+      // Sort a shallow copy
+      const sorted = [...filtered].sort((a, b) => {
+        if (state.sortBy === 'chronological') {
+          return a.birthYear - b.birthYear || a.name.localeCompare(b.name);
+        }
+        if (state.sortBy === 'alphabetical') {
+          return a.name.localeCompare(b.name);
+        }
+        if (state.sortBy === 'category') {
+          const catCompare = CATEGORIES.indexOf(a.category) - CATEGORIES.indexOf(b.category);
+          return catCompare !== 0 ? catCompare : a.birthYear - b.birthYear;
+        }
+        return 0;
+      });
+
+      state.filteredProfiles = sorted;
+    }
+
+    /**
+     * Renders the profile cards grid, result count, and empty state.
+     */
+    function renderProfiles() {
+      computeFilteredProfiles();
+      const total = EPSTEINS_DATA.length;
+      const shown = state.filteredProfiles.length;
+
+      // Update result count indicator
+      els.resultCount.textContent =
+        shown === total
+          ? `Showing all ${total} entries`
+          : `Showing ${shown} of ${total} entries`;
+
+      // Toggle inline reset button
+      const hasActiveFilters =
+        state.searchQuery.trim() !== '' || state.activeCategory !== 'All';
+      els.inlineResetBtn.classList.toggle('hidden', !hasActiveFilters);
+
+      // Handle empty state
+      if (shown === 0) {
+        els.profilesGrid.innerHTML = '';
+        els.emptyState.classList.remove('hidden');
+        return;
+      }
+
+      els.emptyState.classList.add('hidden');
+
+      els.profilesGrid.innerHTML = state.filteredProfiles
+        .map((profile, index) => {
+          return `
+            <article
+              tabindex="0"
+              role="button"
+              data-index="${index}"
+              aria-label="Read biography of ${escapeHTML(profile.name)}"
+              class="group flex flex-col justify-between rounded-xl border border-hairline bg-white p-6 transition duration-200 hover:border-navy/40 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-navy cursor-pointer"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <span class="inline-flex items-center rounded-full bg-paper border border-hairline px-2.5 py-0.5 text-[11px] font-medium text-navy">
+                    ${escapeHTML(profile.category)}
+                  </span>
+                  <span class="text-xs font-medium text-slateMuted tabular-nums shrink-0">
+                    ${escapeHTML(profile.era)}
+                  </span>
+                </div>
+
+                <h3 class="font-serif text-2xl font-semibold text-ink group-hover:text-navy transition leading-snug">
+                  ${escapeHTML(profile.name)}
+                </h3>
+
+                <p class="mt-3 text-sm text-slateMuted leading-relaxed">
+                  ${escapeHTML(profile.one_line_hook)}
+                </p>
+              </div>
+
+              <div class="mt-6 pt-4 border-t border-hairline/70 flex items-center justify-between text-xs font-medium text-navy">
+                <span>Read biography</span>
+                <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">→</span>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    /**
+     * Keeps the address bar in step with the open biography, so links can be shared.
+     */
+    function setHash(id) {
+      const url = id ? `#${id}` : window.location.pathname + window.location.search;
+      history.replaceState(null, '', url);
+    }
+
+    /**
+     * Opens the biography modal for a given index in state.filteredProfiles.
+     */
+    function openModal(index, triggerEl) {
+      if (index < 0 || index >= state.filteredProfiles.length) return;
+
+      state.modalIndex = index;
+      if (triggerEl) {
+        state.lastFocusedElement = triggerEl;
+      }
+
+      updateModalContent();
+
+      els.modal.classList.remove('hidden');
+      els.modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+
+      // Move focus to close button for accessibility
+      els.modalCloseBtn.focus();
+    }
+
+    /**
+     * Populates modal fields based on state.modalIndex.
+     */
+    function updateModalContent() {
+      const profile = state.filteredProfiles[state.modalIndex];
+      if (!profile) return;
+
+      const total = state.filteredProfiles.length;
+      els.modalCategory.textContent = profile.category;
+      els.modalEra.textContent = profile.era;
+      els.modalName.textContent = profile.name;
+      els.modalHook.textContent = profile.one_line_hook;
+      els.modalBio.textContent = profile.biography;
+      els.modalPosition.textContent = `${state.modalIndex + 1} / ${total}`;
+
+      const sources = profile.sources || [];
+      els.modalSourcesWrap.classList.toggle('hidden', sources.length === 0);
+      els.modalSources.innerHTML = sources
+        .map(
+          (s) => `
+            <li>
+              <a href="${escapeHTML(s.url)}" target="_blank" rel="noopener noreferrer"
+                 class="text-navy hover:underline">${escapeHTML(s.label)}<span class="sr-only"> (opens in a new tab)</span></a>
+            </li>`
+        )
+        .join('');
+
+      els.modalCopyBtn.textContent = 'Copy link';
+      els.modalPrevBtn.disabled = total <= 1;
+      els.modalNextBtn.disabled = total <= 1;
+
+      setHash(profile.id);
+    }
+
+    /**
+     * Closes the biography modal and restores focus.
+     */
+    function closeModal() {
+      if (state.modalIndex === -1) return;
+
+      state.modalIndex = -1;
+      els.modal.classList.add('hidden');
+      els.modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+      setHash(null);
+
+      if (state.lastFocusedElement && typeof state.lastFocusedElement.focus === 'function') {
+        state.lastFocusedElement.focus();
+      }
+      state.lastFocusedElement = null;
+    }
+
+    /**
+     * Navigates to the previous or next profile in the filtered list (wraps around).
+     */
+    function navigateModal(direction) {
+      const total = state.filteredProfiles.length;
+      if (total <= 1 || state.modalIndex === -1) return;
+
+      state.modalIndex = (state.modalIndex + direction + total) % total;
+      updateModalContent();
+    }
+
+    /**
+     * Opens the biography named in the URL hash (e.g. #brian-epstein), if any.
+     */
+    function openFromHash() {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      if (!id) return;
+      let index = state.filteredProfiles.findIndex((p) => p.id === id);
+      if (index === -1 && EPSTEINS_DATA.some((p) => p.id === id)) {
+        // The entry is hidden by the current filters: clear them first.
+        state.searchQuery = '';
+        state.activeCategory = 'All';
+        els.searchInput.value = '';
+        renderCategoryPills();
+        renderProfiles();
+        index = state.filteredProfiles.findIndex((p) => p.id === id);
+      }
+      if (index !== -1) openModal(index, null);
+    }
+
+    /**
+     * Resets search and category filters to their defaults.
+     */
+    function resetFilters() {
+      state.searchQuery = '';
+      state.activeCategory = 'All';
+      els.searchInput.value = '';
+      renderCategoryPills();
+      renderProfiles();
+      els.searchInput.focus();
+    }
+
+    // --- Event Listeners ---
+
+    // Live search
+    els.searchInput.addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      renderProfiles();
+    });
+
+    // Sort dropdown
+    els.sortSelect.addEventListener('change', (e) => {
+      state.sortBy = e.target.value;
+      renderProfiles();
+    });
+
+    // Category pills (event delegation)
+    els.categoryPills.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-category]');
+      if (!btn) return;
+      state.activeCategory = btn.dataset.category;
+      renderCategoryPills();
+      renderProfiles();
+    });
+
+    // Reset filter buttons
+    els.inlineResetBtn.addEventListener('click', resetFilters);
+    els.emptyResetBtn.addEventListener('click', resetFilters);
+
+    // Card click & keyboard activation (event delegation)
+    els.profilesGrid.addEventListener('click', (e) => {
+      const card = e.target.closest('article[data-index]');
+      if (!card) return;
+      openModal(Number(card.dataset.index), card);
+    });
+
+    els.profilesGrid.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const card = e.target.closest('article[data-index]');
+      if (!card) return;
+      e.preventDefault();
+      openModal(Number(card.dataset.index), card);
+    });
+
+    // Modal controls
+    els.modalCloseBtn.addEventListener('click', closeModal);
+    els.modalBackdrop.addEventListener('click', closeModal);
+    els.modalPrevBtn.addEventListener('click', () => navigateModal(-1));
+    els.modalNextBtn.addEventListener('click', () => navigateModal(1));
+
+    els.modalCopyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        els.modalCopyBtn.textContent = 'Link copied';
+      } catch {
+        els.modalCopyBtn.textContent = 'Copy failed';
+      }
+    });
+
+    // Global keyboard navigation for modal, with focus kept inside it
+    document.addEventListener('keydown', (e) => {
+      if (state.modalIndex === -1) return;
+
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeModal();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        navigateModal(-1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        navigateModal(1);
+      } else if (e.key === 'Tab') {
+        const focusable = [...els.modalPanel.querySelectorAll('button:not([disabled]), a[href]')];
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    window.addEventListener('hashchange', openFromHash);
+
+    // Initial render
+    const earliest = Math.min(...EPSTEINS_DATA.map((p) => p.birthYear));
+    els.eraRange.textContent = `${earliest} — Present`;
+    renderCategoryPills();
+    renderProfiles();
+    openFromHash();
+  </script>
+</body>
+</html>
